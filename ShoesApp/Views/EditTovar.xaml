@@ -1,0 +1,56 @@
+﻿<Window x:Class="ShoesApp.Views.EditTovar"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ShoesApp.Views"
+        mc:Ignorable="d"
+        Title="EditTovar" Height="450" Width="586">
+    <Grid RenderTransformOrigin="0.536,0.337">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="351*"/>
+            <ColumnDefinition Width="235*"/>
+        </Grid.ColumnDefinitions>
+        <Image Source="{Binding imagePath}" HorizontalAlignment="Left" Height="197" Margin="10,40,0,0" VerticalAlignment="Top" Width="212" Grid.Column="1"/>
+        <Button Command="{Binding SelectImageCommand}" Content="Добавить фото" HorizontalAlignment="Center" Margin="0,267,0,0" VerticalAlignment="Top" Grid.Column="1" Height="39" Width="144" FontFamily="Times New Roman"/>
+        <TextBlock HorizontalAlignment="Left" Margin="10,19,0,0" TextWrapping="Wrap" Text="Категория:" VerticalAlignment="Top" FontSize="16" Height="21" Width="78" FontFamily="Times New Roman"/>
+
+
+
+        <TextBlock HorizontalAlignment="Left" Margin="10,74,0,0" TextWrapping="Wrap" Text="Наименование" VerticalAlignment="Top" FontSize="16" Height="21" Width="111" FontFamily="Times New Roman"/>
+        <TextBox HorizontalAlignment="Center" Margin="0,100,0,0" TextWrapping="Wrap" Text="{Binding name}" VerticalAlignment="Top" Width="328" Height="23" />
+        
+        <TextBlock HorizontalAlignment="Left" Margin="10,128,0,0" TextWrapping="Wrap" Text="Описание" VerticalAlignment="Top" FontSize="16" FontFamily="Times New Roman"/>
+        <TextBox HorizontalAlignment="Center" Margin="0,154,0,0" TextWrapping="Wrap" Text="{Binding description}" VerticalAlignment="Top" Width="328" Height="23"/>
+        
+        <TextBlock HorizontalAlignment="Left" Margin="10,182,0,0" TextWrapping="Wrap" Text="Производитель" VerticalAlignment="Top" FontSize="16" FontFamily="Times New Roman"/>
+        <ComboBox HorizontalAlignment="Left" Margin="14,205,0,0" VerticalAlignment="Top" Width="116" Height="22" ItemsSource="{Binding creatorList}" SelectedItem="{Binding selectedCreator, UpdateSourceTrigger=PropertyChanged}"/>
+        
+        <TextBlock HorizontalAlignment="Left" Margin="10,235,0,0" TextWrapping="Wrap" Text="Поставщик" VerticalAlignment="Top" FontSize="16" FontFamily="Times New Roman"/>
+        <TextBox HorizontalAlignment="Left" Margin="13,256,0,0" TextWrapping="Wrap" Text="{Binding supplier}" VerticalAlignment="Top" Width="163" Height="23"/>
+        
+        <TextBlock HorizontalAlignment="Left" Margin="157,182,0,0" TextWrapping="Wrap" Text="Цена" VerticalAlignment="Top" FontFamily="Times New Roman" FontSize="16"/>
+        <TextBlock HorizontalAlignment="Left" Margin="194,235,0,0" TextWrapping="Wrap" Text="Ед. " VerticalAlignment="Top" FontFamily="Times New Roman" FontSize="16"/>
+        <TextBlock HorizontalAlignment="Left" Margin="247,182,0,0" TextWrapping="Wrap" Text="Кол-во" VerticalAlignment="Top" FontFamily="Times New Roman" FontSize="16"/>
+        
+        <TextBox HorizontalAlignment="Left" Margin="138,205,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="82" Text="{Binding price}"/>
+        <TextBox HorizontalAlignment="Left" Margin="183,258,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="48" Text="{Binding dim}"/>
+        <TextBox HorizontalAlignment="Left" Margin="225,205,0,0" TextWrapping="Wrap" Text="{Binding quantity}" VerticalAlignment="Top" Width="95"/>
+        
+        <TextBlock HorizontalAlignment="Left" Margin="258,235,0,0" TextWrapping="Wrap" Text="Скидка" VerticalAlignment="Top" FontFamily="Times New Roman" FontSize="16"/>
+        <TextBox HorizontalAlignment="Left" Margin="235,258,0,0" TextWrapping="Wrap" Text="{Binding discount}" VerticalAlignment="Top" Width="96"/>
+        
+        <Button Content="Сохранить" HorizontalAlignment="Left" Margin="258,384,0,0" VerticalAlignment="Top" Width="301" Grid.ColumnSpan="2" FontFamily="Times New Roman" Height="20" Command="{Binding SaveTovarCommand}"/>
+        <Button Content="Удалить" Visibility="{Binding selectedTovar, Converter={StaticResource TovarDeleteVisibilityControler}}"  HorizontalAlignment="Left" Margin="12,384,0,0" VerticalAlignment="Top" Width="206" Command="{Binding DeleteTovarCommand}"/>
+        
+        <TextBlock HorizontalAlignment="Left" Margin="162,22,0,0" TextWrapping="Wrap" Text="Артикул" VerticalAlignment="Top" FontFamily="Times New Roman" FontSize="16"/>
+        <TextBox HorizontalAlignment="Left" Margin="162,46,0,0" TextWrapping="Wrap" Text="{Binding art}" VerticalAlignment="Top" Width="178" Height="23"/>
+        
+        <ComboBox HorizontalAlignment="Left" Margin="10,47,0,0" VerticalAlignment="Top" Width="120" ItemsSource="{Binding categoryList}" SelectedItem="{Binding selectedCategory, UpdateSourceTrigger=PropertyChanged}"/>
+        <StackPanel Margin="-1,286,1,64" Visibility="{Binding id, Converter={StaticResource TovarVisibility}}">
+            <TextBlock TextWrapping="Wrap" Text="ID" Width="117"/>
+            <TextBox TextWrapping="Wrap" Text="{Binding id}" Width="120"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

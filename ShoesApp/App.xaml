@@ -1,0 +1,19 @@
+﻿<Application x:Class="ShoesApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ShoesApp"
+             StartupUri="/Views/Auth.xaml">
+    <Application.Resources>
+        <local:DisscountToBGConverter x:Key="DisscountToBGConverter"/>
+        <local:QuantityToColorConverter x:Key="QuantityToColorConverter"/>
+        <local:VisibilityDeleteButtonConverter x:Key="VisibilityDeleteButtonConverter"/>
+        <local:DateToDatePicerConverter x:Key="DateToDatePicerConverter"/>
+        <local:RadioButtonConverter x:Key="RadioButtonConverter"/>
+        <local:FiltersVisibilityConverter x:Key="FiltersVisibilityConverter"/>
+        <local:TovarVisibility x:Key="TovarVisibility"/>
+        <local:TovarDeleteVisibilityControler x:Key="TovarDeleteVisibilityControler"/>
+        <local:ManagerVisibilityControler x:Key="ManagerVisibilityControler"/>
+        <local:PriceVisibilityConverter x:Key="PriceVisibilityConverter"/>
+        <local:DiscountMathConverter x:Key="DiscountMathConverter"/>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,23 @@
+﻿<UserControl x:Class="ShoesApp.Views.ItemOrder"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ShoesApp.Views"
+             mc:Ignorable="d" d:DesignWidth="800" Height="105">
+    <Grid Background="White" Width="800">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="651*"/>
+            <ColumnDefinition Width="149*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+            <TextBlock TextWrapping="Wrap" Text="{Binding art}" FontFamily="Times New Roman" FontSize="16"/>
+            <TextBlock TextWrapping="Wrap" Text="{Binding status}" FontFamily="Times New Roman" FontSize="16"/>
+            <TextBlock TextWrapping="Wrap" Text="{Binding address}" FontFamily="Times New Roman" FontSize="16"/>
+            <TextBlock TextWrapping="Wrap" Text="{Binding oreder_data}" FontFamily="Times New Roman" FontSize="16"/>
+            <TextBlock TextWrapping="Wrap" Text="{Binding Id}" Foreground="White"/>
+        </StackPanel>
+        <TextBlock Grid.Column="1" HorizontalAlignment="Center" TextWrapping="Wrap" Text="{Binding ship_date}" VerticalAlignment="Center" Height="54" Width="139" FontSize="24" FontWeight="Bold"/>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,39 @@
+﻿<Page x:Class="ShoesApp.Views.Tovar"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ShoesApp.Views"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Tovar" Foreground="White">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="{Binding ., Converter={StaticResource FiltersVisibilityConverter}}"/>
+            <RowDefinition Height="8*"/>
+        </Grid.RowDefinitions>
+
+        <ListBox ItemsSource="{Binding tovary}" SelectedItem="{Binding SelectedTovar}"
+                 Grid.Row="1"
+                 >
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <local:TovarItem/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Orientation="Horizontal">
+            <TextBox HorizontalAlignment="Left" Margin="10,0,0,0" TextWrapping="Wrap" Text="{Binding searchText, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" Width="390" Height="30"/>
+            <ComboBox ItemsSource="{Binding suppliers}" SelectedItem="{Binding selectedSupplier}" Width="190" Height="29" Margin="10,0,0,0"/>
+            <StackPanel Width="113" Height="33">
+                <RadioButton Content="По возрастанию" GroupName="sortGroup" IsChecked="{Binding selectedSort, Converter={StaticResource RadioButtonConverter}, ConverterParameter=по возрастанию}"/>
+                <RadioButton Content="По убыванию" GroupName="sortGroup" IsChecked="{Binding selectedSort, Converter={StaticResource RadioButtonConverter}, ConverterParameter=по убыванию}"/>
+           
+           </StackPanel>
+        </StackPanel>
+        
+
+
+    </Grid>
+</Page>
